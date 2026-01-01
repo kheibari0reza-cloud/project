@@ -1,0 +1,912 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>آموزش چرخه آب - پایه سوم</title>
+    <style>
+        /* Reset and Base Styles */
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+        
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #e3f2fd 0%, #f3e5f5 100%);
+            color: #333;
+            line-height: 1.6;
+            padding: 20px;
+            min-height: 100vh;
+            max-width: 1000px;
+            margin: 0 auto;
+        }
+        
+        header {
+            text-align: center;
+            margin-bottom: 30px;
+            padding: 20px;
+            background: linear-gradient(90deg, #2196F3 0%, #03A9F4 100%);
+            border-radius: 20px;
+            color: white;
+            box-shadow: 0 8px 16px rgba(33, 150, 243, 0.2);
+        }
+        
+        h1 {
+            font-size: 2.2rem;
+            margin-bottom: 10px;
+            color: #fff;
+        }
+        
+        h2 {
+            font-size: 1.8rem;
+            color: #1565C0;
+            margin-bottom: 15px;
+            border-bottom: 3px solid #FFC107;
+            padding-bottom: 8px;
+            display: inline-block;
+        }
+        
+        h3 {
+            font-size: 1.4rem;
+            color: #1976D2;
+            margin-bottom: 10px;
+        }
+        
+        .container {
+            display: flex;
+            flex-direction: column;
+            gap: 30px;
+        }
+        
+        .intro {
+            background-color: white;
+            padding: 25px;
+            border-radius: 20px;
+            box-shadow: 0 6px 12px rgba(0, 0, 0, 0.08);
+            font-size: 1.1rem;
+            line-height: 1.8;
+            text-align: justify;
+        }
+        
+        /* Animation Section */
+        .animation-section {
+            background-color: white;
+            padding: 25px;
+            border-radius: 20px;
+            box-shadow: 0 6px 12px rgba(0, 0, 0, 0.08);
+        }
+        
+        .animation-container {
+            position: relative;
+            height: 300px;
+            background: linear-gradient(to bottom, #87CEEB 30%, #1E88E5 70%, #0D47A1 100%);
+            border-radius: 15px;
+            overflow: hidden;
+            margin: 20px 0;
+            border: 5px solid #4FC3F7;
+        }
+        
+        /* Animation Elements */
+        .sun {
+            position: absolute;
+            top: 20px;
+            left: 30px;
+            width: 70px;
+            height: 70px;
+            background: #FFEB3B;
+            border-radius: 50%;
+            box-shadow: 0 0 40px #FFC107;
+            z-index: 2;
+        }
+        
+        .sun-rays {
+            position: absolute;
+            top: -15px;
+            left: -15px;
+            width: 100px;
+            height: 100px;
+            border-radius: 50%;
+            border: 8px solid rgba(255, 235, 59, 0.3);
+        }
+        
+        .sea {
+            position: absolute;
+            bottom: 0;
+            width: 100%;
+            height: 40%;
+            background: linear-gradient(to top, #0D47A1, #1E88E5);
+        }
+        
+        .water-drop {
+            position: absolute;
+            width: 8px;
+            height: 12px;
+            background: #29B6F6;
+            border-radius: 50% 50% 50% 50% / 60% 60% 40% 40%;
+            opacity: 0;
+        }
+        
+        .cloud {
+            position: absolute;
+            background: white;
+            border-radius: 50%;
+            box-shadow: 0 0 20px rgba(255, 255, 255, 0.8);
+            opacity: 0;
+        }
+        
+        .cloud-1 {
+            width: 60px;
+            height: 40px;
+            top: 80px;
+            right: 30px;
+        }
+        
+        .cloud-2 {
+            width: 80px;
+            height: 50px;
+            top: 60px;
+            right: 100px;
+        }
+        
+        .cloud-3 {
+            width: 70px;
+            height: 45px;
+            top: 90px;
+            right: 180px;
+        }
+        
+        .raindrop {
+            position: absolute;
+            width: 4px;
+            height: 12px;
+            background: #29B6F6;
+            border-radius: 0 0 10px 10px;
+            opacity: 0;
+        }
+        
+        .tree {
+            position: absolute;
+            bottom: 40%;
+            left: 80px;
+            width: 10px;
+            height: 60px;
+            background: #8D6E63;
+            z-index: 1;
+        }
+        
+        .tree-top {
+            position: absolute;
+            bottom: 100%;
+            left: -20px;
+            width: 50px;
+            height: 50px;
+            background: #4CAF50;
+            border-radius: 50%;
+        }
+        
+        /* Animation Controls */
+        .controls {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 12px;
+            justify-content: center;
+            margin-top: 20px;
+        }
+        
+        .step-btn {
+            padding: 12px 24px;
+            font-size: 1.1rem;
+            background: #FF9800;
+            color: white;
+            border: none;
+            border-radius: 50px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-weight: bold;
+            box-shadow: 0 4px 8px rgba(255, 152, 0, 0.3);
+            min-width: 150px;
+        }
+        
+        .step-btn:hover {
+            background: #F57C00;
+            transform: translateY(-3px);
+            box-shadow: 0 6px 12px rgba(255, 152, 0, 0.4);
+        }
+        
+        .step-btn.active {
+            background: #4CAF50;
+            box-shadow: 0 4px 8px rgba(76, 175, 80, 0.4);
+        }
+        
+        .reset-btn {
+            background: #9C27B0;
+        }
+        
+        .reset-btn:hover {
+            background: #7B1FA2;
+        }
+        
+        /* Quiz Section */
+        .quiz-section {
+            background-color: white;
+            padding: 25px;
+            border-radius: 20px;
+            box-shadow: 0 6px 12px rgba(0, 0, 0, 0.08);
+        }
+        
+        .quiz-container {
+            margin-top: 20px;
+        }
+        
+        .question {
+            background: #E3F2FD;
+            padding: 20px;
+            border-radius: 15px;
+            margin-bottom: 20px;
+            border-right: 6px solid #2196F3;
+        }
+        
+        .options {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+            gap: 15px;
+            margin-top: 15px;
+        }
+        
+        .option {
+            padding: 15px;
+            background: #F5F5F5;
+            border: 2px solid #BDBDBD;
+            border-radius: 12px;
+            cursor: pointer;
+            transition: all 0.2s ease;
+            font-size: 1rem;
+        }
+        
+        .option:hover {
+            background: #E0E0E0;
+            transform: translateY(-2px);
+        }
+        
+        .option.selected {
+            background: #C8E6C9;
+            border-color: #4CAF50;
+        }
+        
+        .option.correct {
+            background: #A5D6A7;
+            border-color: #2E7D32;
+        }
+        
+        .option.incorrect {
+            background: #FFCDD2;
+            border-color: #C62828;
+        }
+        
+        .submit-btn {
+            display: block;
+            margin: 25px auto 10px;
+            padding: 15px 40px;
+            font-size: 1.2rem;
+            background: #2196F3;
+            color: white;
+            border: none;
+            border-radius: 50px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-weight: bold;
+            box-shadow: 0 4px 8px rgba(33, 150, 243, 0.3);
+        }
+        
+        .submit-btn:hover {
+            background: #1976D2;
+            transform: translateY(-3px);
+            box-shadow: 0 6px 12px rgba(33, 150, 243, 0.4);
+        }
+        
+        /* Results */
+        .results {
+            text-align: center;
+            padding: 20px;
+            background: #E8F5E9;
+            border-radius: 15px;
+            margin-top: 20px;
+            display: none;
+        }
+        
+        .score-text {
+            font-size: 1.5rem;
+            margin-bottom: 15px;
+            color: #2E7D32;
+            font-weight: bold;
+        }
+        
+        .stars {
+            font-size: 2.5rem;
+            color: #FFD700;
+            margin-bottom: 20px;
+            letter-spacing: 10px;
+        }
+        
+        .feedback {
+            font-size: 1.2rem;
+            margin-top: 10px;
+            padding: 10px;
+            border-radius: 10px;
+            background: #FFF3E0;
+            display: none;
+        }
+        
+        .feedback.correct {
+            background: #E8F5E9;
+            color: #2E7D32;
+        }
+        
+        .feedback.incorrect {
+            background: #FFEBEE;
+            color: #C62828;
+        }
+        
+        /* Footer */
+        footer {
+            text-align: center;
+            margin-top: 30px;
+            padding: 20px;
+            color: #666;
+            font-size: 0.9rem;
+        }
+        
+        /* Responsive Design */
+        @media (max-width: 768px) {
+            h1 {
+                font-size: 1.8rem;
+            }
+            
+            h2 {
+                font-size: 1.5rem;
+            }
+            
+            .animation-container {
+                height: 250px;
+            }
+            
+            .step-btn {
+                min-width: 120px;
+                padding: 10px 15px;
+                font-size: 1rem;
+            }
+            
+            .options {
+                grid-template-columns: 1fr;
+            }
+        }
+        
+        @media (max-width: 480px) {
+            body {
+                padding: 10px;
+            }
+            
+            .intro, .animation-section, .quiz-section {
+                padding: 15px;
+            }
+            
+            .animation-container {
+                height: 200px;
+            }
+            
+            .controls {
+                flex-direction: column;
+                align-items: center;
+            }
+            
+            .step-btn {
+                width: 100%;
+                max-width: 250px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <h1>آموزش چرخه آب</h1>
+        <p>درس علوم پایه سوم - آب در طبیعت</p>
+    </header>
+    
+    <div class="container">
+        <section class="intro">
+            <h2>چرخه آب چیست؟</h2>
+            <p>چرخه آب فرایندی است که در آن آب از سطح زمین به هوا رفته و دوباره به زمین بازمی‌گردد. این چرخه بدون توقف ادامه دارد و آب را در سراسر سیاره زمین به حرکت درمی‌آورد. آب می‌تواند به سه شکل مایع (آب)، جامد (یخ) و گاز (بخار آب) وجود داشته باشد.</p>
+            <p>در این درس با مراحل اصلی چرخه آب آشنا می‌شویم و آن را به صورت انیمیشن مشاهده می‌کنیم.</p>
+        </section>
+        
+        <section class="animation-section">
+            <h2>انیمیشن چرخه آب</h2>
+            <p>روی دکمه‌های زیر کلیک کنید تا مراحل چرخه آب را ببینید:</p>
+            
+            <div class="animation-container" id="animationContainer">
+                <!-- Sun -->
+                <div class="sun" id="sun"></div>
+                <div class="sun-rays" id="sunRays"></div>
+                
+                <!-- Sea -->
+                <div class="sea" id="sea"></div>
+                
+                <!-- Water drops for evaporation -->
+                <div class="water-drop" id="waterDrop1"></div>
+                <div class="water-drop" id="waterDrop2"></div>
+                <div class="water-drop" id="waterDrop3"></div>
+                
+                <!-- Clouds -->
+                <div class="cloud cloud-1" id="cloud1"></div>
+                <div class="cloud cloud-2" id="cloud2"></div>
+                <div class="cloud cloud-3" id="cloud3"></div>
+                
+                <!-- Raindrops -->
+                <div class="raindrop" id="raindrop1"></div>
+                <div class="raindrop" id="raindrop2"></div>
+                <div class="raindrop" id="raindrop3"></div>
+                <div class="raindrop" id="raindrop4"></div>
+                <div class="raindrop" id="raindrop5"></div>
+                
+                <!-- Tree -->
+                <div class="tree" id="tree"></div>
+                <div class="tree-top" id="treeTop"></div>
+            </div>
+            
+            <div class="controls">
+                <button class="step-btn" id="step1">تبخیر آب از دریا</button>
+                <button class="step-btn" id="step2">تشکیل ابر</button>
+                <button class="step-btn" id="step3">بارش باران</button>
+                <button class="step-btn reset-btn" id="resetAnimation">شروع دوباره</button>
+            </div>
+            
+            <div class="step-description" id="stepDescription">
+                <p>برای دیدن هر مرحله، روی دکمه مربوطه کلیک کنید.</p>
+            </div>
+        </section>
+        
+        <section class="quiz-section">
+            <h2>آزمون چرخه آب</h2>
+            <p>پس از یادگیری مراحل چرخه آب، حالا نوبت آزمون است! به ۵ سؤال زیر پاسخ دهید.</p>
+            
+            <div class="quiz-container" id="quizContainer">
+                <!-- Questions will be generated by JavaScript -->
+            </div>
+            
+            <button class="submit-btn" id="submitQuiz">پاسخ‌های من را بررسی کن</button>
+            
+            <div class="results" id="results">
+                <div class="score-text">امتیاز شما: <span id="score">0</span> از ۵</div>
+                <div class="stars" id="stars"></div>
+                <div id="resultMessage"></div>
+                <button class="reset-btn step-btn" id="resetQuiz" style="margin-top: 15px;">آزمون را دوباره شروع کن</button>
+            </div>
+            
+            <div class="feedback" id="feedback"></div>
+        </section>
+    </div>
+    
+    <footer>
+        <p>درس علوم پایه سوم - طراحی شده برای دانش‌آموزان عزیز</p>
+        <p>این صفحه به صورت تعاملی و بدون نیاز به سرور کار می‌کند</p>
+    </footer>
+
+    <script>
+        // Audio context for sound effects
+        let audioContext;
+        let oscillator;
+        
+        function playSuccessSound() {
+            try {
+                // Create audio context if not already created
+                if (!audioContext) {
+                    audioContext = new (window.AudioContext || window.webkitAudioContext)();
+                }
+                
+                // Create oscillator for sound
+                oscillator = audioContext.createOscillator();
+                const gainNode = audioContext.createGain();
+                
+                oscillator.connect(gainNode);
+                gainNode.connect(audioContext.destination);
+                
+                // Configure sound
+                oscillator.frequency.setValueAtTime(800, audioContext.currentTime);
+                oscillator.frequency.exponentialRampToValueAtTime(1200, audioContext.currentTime + 0.2);
+                
+                gainNode.gain.setValueAtTime(0.1, audioContext.currentTime);
+                gainNode.gain.exponentialRampToValueAtTime(0.01, audioContext.currentTime + 0.3);
+                
+                // Play sound
+                oscillator.start();
+                oscillator.stop(audioContext.currentTime + 0.3);
+            } catch (e) {
+                console.log("صدا پشتیبانی نمی‌شود:", e);
+            }
+        }
+        
+        // Animation elements
+        const sun = document.getElementById('sun');
+        const sunRays = document.getElementById('sunRays');
+        const waterDrop1 = document.getElementById('waterDrop1');
+        const waterDrop2 = document.getElementById('waterDrop2');
+        const waterDrop3 = document.getElementById('waterDrop3');
+        const cloud1 = document.getElementById('cloud1');
+        const cloud2 = document.getElementById('cloud2');
+        const cloud3 = document.getElementById('cloud3');
+        const raindrop1 = document.getElementById('raindrop1');
+        const raindrop2 = document.getElementById('raindrop2');
+        const raindrop3 = document.getElementById('raindrop3');
+        const raindrop4 = document.getElementById('raindrop4');
+        const raindrop5 = document.getElementById('raindrop5');
+        const tree = document.getElementById('tree');
+        const treeTop = document.getElementById('treeTop');
+        
+        // Step buttons and description
+        const step1Btn = document.getElementById('step1');
+        const step2Btn = document.getElementById('step2');
+        const step3Btn = document.getElementById('step3');
+        const resetBtn = document.getElementById('resetAnimation');
+        const stepDescription = document.getElementById('stepDescription');
+        
+        // Reset animation to initial state
+        function resetAnimation() {
+            // Reset all elements to initial state
+            sun.style.transform = 'scale(1)';
+            sunRays.style.transform = 'scale(1)';
+            
+            // Hide water drops
+            [waterDrop1, waterDrop2, waterDrop3].forEach(drop => {
+                drop.style.opacity = '0';
+                drop.style.bottom = '40%';
+                drop.style.left = '';
+                drop.style.right = '';
+            });
+            
+            // Hide clouds
+            [cloud1, cloud2, cloud3].forEach(cloud => {
+                cloud.style.opacity = '0';
+                cloud.style.transform = 'translateY(0)';
+            });
+            
+            // Hide raindrops
+            [raindrop1, raindrop2, raindrop3, raindrop4, raindrop5].forEach(drop => {
+                drop.style.opacity = '0';
+                drop.style.top = '90px';
+            });
+            
+            // Reset tree color
+            treeTop.style.backgroundColor = '#4CAF50';
+            
+            // Reset buttons
+            [step1Btn, step2Btn, step3Btn].forEach(btn => {
+                btn.classList.remove('active');
+            });
+            
+            // Reset description
+            stepDescription.innerHTML = '<p>برای دیدن هر مرحله، روی دکمه مربوطه کلیک کنید.</p>';
+        }
+        
+        // Step 1: Evaporation
+        function showStep1() {
+            resetAnimation();
+            step1Btn.classList.add('active');
+            
+            // Make sun brighter (simulate heating)
+            sun.style.transform = 'scale(1.2)';
+            sunRays.style.transform = 'scale(1.3)';
+            
+            // Show water drops rising (evaporation)
+            waterDrop1.style.opacity = '1';
+            waterDrop1.style.right = '30%';
+            waterDrop1.style.bottom = '40%';
+            
+            waterDrop2.style.opacity = '1';
+            waterDrop2.style.right = '45%';
+            waterDrop2.style.bottom = '42%';
+            
+            waterDrop3.style.opacity = '1';
+            waterDrop3.style.right = '60%';
+            waterDrop3.style.bottom = '38%';
+            
+            // Animate water drops rising
+            setTimeout(() => {
+                waterDrop1.style.transition = 'all 3s ease-in-out';
+                waterDrop1.style.bottom = '70%';
+                waterDrop1.style.opacity = '0.7';
+                
+                waterDrop2.style.transition = 'all 3.5s ease-in-out';
+                waterDrop2.style.bottom = '75%';
+                waterDrop2.style.opacity = '0.7';
+                
+                waterDrop3.style.transition = 'all 3.2s ease-in-out';
+                waterDrop3.style.bottom = '68%';
+                waterDrop3.style.opacity = '0.7';
+            }, 300);
+            
+            stepDescription.innerHTML = `
+                <h3>مرحله اول: تبخیر</h3>
+                <p>نور خورشید به سطح دریاها و اقیانوس‌ها می‌تابد و آن‌ها را گرم می‌کند. با گرم شدن آب، مولکول‌های آب به صورت بخار آب به هوا بالا می‌روند. به این فرآیند «تبخیر» می‌گویند.</p>
+            `;
+        }
+        
+        // Step 2: Cloud Formation
+        function showStep2() {
+            resetAnimation();
+            step2Btn.classList.add('active');
+            
+            // Show clouds forming
+            setTimeout(() => {
+                cloud1.style.transition = 'opacity 2s ease';
+                cloud1.style.opacity = '0.9';
+                
+                cloud2.style.transition = 'opacity 2.5s ease';
+                cloud2.style.opacity = '0.9';
+                
+                cloud3.style.transition = 'opacity 2.2s ease';
+                cloud3.style.opacity = '0.9';
+            }, 300);
+            
+            // Move clouds a bit
+            setTimeout(() => {
+                cloud1.style.transition = 'transform 4s ease-in-out';
+                cloud1.style.transform = 'translateX(-20px)';
+                
+                cloud2.style.transition = 'transform 4s ease-in-out';
+                cloud2.style.transform = 'translateX(10px)';
+                
+                cloud3.style.transition = 'transform 4s ease-in-out';
+                cloud3.style.transform = 'translateX(-15px)';
+            }, 1000);
+            
+            stepDescription.innerHTML = `
+                <h3>مرحله دوم: تشکیل ابر</h3>
+                <p>بخار آب بالا رفته و در ارتفاعات بالا با هوای سردتر برخورد می‌کند. این باعث می‌شود بخار آب سرد شده و به قطرات ریز آب تبدیل شود. این قطرات ریز در کنار هم ابر را تشکیل می‌دهند.</p>
+            `;
+        }
+        
+        // Step 3: Precipitation
+        function showStep3() {
+            resetAnimation();
+            step3Btn.classList.add('active');
+            
+            // Show clouds
+            [cloud1, cloud2, cloud3].forEach(cloud => {
+                cloud.style.opacity = '0.9';
+            });
+            
+            // Show rain falling from clouds
+            setTimeout(() => {
+                // Position raindrops
+                raindrop1.style.left = '25%';
+                raindrop2.style.left = '35%';
+                raindrop3.style.left = '45%';
+                raindrop4.style.left = '55%';
+                raindrop5.style.left = '65%';
+                
+                // Animate raindrops falling
+                [raindrop1, raindrop2, raindrop3, raindrop4, raindrop5].forEach((drop, index) => {
+                    drop.style.opacity = '1';
+                    drop.style.transition = 'all 1.5s ease-in';
+                    drop.style.top = '250px';
+                    
+                    // Stagger the animation
+                    drop.style.transitionDelay = `${index * 0.2}s`;
+                });
+            }, 500);
+            
+            // Make tree greener (simulating water absorption)
+            setTimeout(() => {
+                treeTop.style.transition = 'background-color 2s ease';
+                treeTop.style.backgroundColor = '#2E7D32';
+            }, 2000);
+            
+            stepDescription.innerHTML = `
+                <h3>مرحله سوم: بارش</h3>
+                <p>وقتی قطرات آب درون ابر به اندازه کافی بزرگ و سنگین شوند، به صورت باران، برف یا تگرگ به زمین می‌بارند. این فرآیند «بارش» نامیده می‌شود. آب باران دوباره به دریاها، رودخانه‌ها و زمین بازمی‌گردد و چرخه تکرار می‌شود.</p>
+            `;
+        }
+        
+        // Add event listeners to animation buttons
+        step1Btn.addEventListener('click', showStep1);
+        step2Btn.addEventListener('click', showStep2);
+        step3Btn.addEventListener('click', showStep3);
+        resetBtn.addEventListener('click', resetAnimation);
+        
+        // Quiz data
+        const quizData = [
+            {
+                question: "اولین مرحله چرخه آب چیست؟",
+                options: ["تشکیل ابر", "تبخیر", "بارش", "میعان"],
+                correct: 1
+            },
+            {
+                question: "بخار آب در اثر چه چیزی به وجود می‌آید؟",
+                options: ["بارش باران", "گرمای خورشید", "وزش باد", "سرما"],
+                correct: 1
+            },
+            {
+                question: "ابرها چگونه تشکیل می‌شوند؟",
+                options: [
+                    "وقتی آب دریا مستقیماً به ابر تبدیل شود",
+                    "وقتی بخار آب سرد شده و به قطرات ریز تبدیل شود",
+                    "وقتی باران به بالا برگردد",
+                    "وقتی زمین بخار آب تولید کند"
+                ],
+                correct: 1
+            },
+            {
+                question: "وقتی قطرات آب درون ابر سنگین می‌شوند، چه اتفاقی می‌افتد؟",
+                options: ["تبخیر می‌شوند", "ابر ناپدید می‌شود", "بارش اتفاق می‌افتد", "هوا گرم می‌شود"],
+                correct: 2
+            },
+            {
+                question: "کدام یک از موارد زیر جزء مراحل چرخه آب نیست؟",
+                options: ["تبخیر", "تشکیل ابر", "بارش", "آتش‌افروزی"],
+                correct: 3
+            }
+        ];
+        
+        // Quiz state
+        let userAnswers = Array(quizData.length).fill(null);
+        let quizSubmitted = false;
+        
+        // Initialize quiz
+        function initializeQuiz() {
+            const quizContainer = document.getElementById('quizContainer');
+            quizContainer.innerHTML = '';
+            
+            quizData.forEach((item, index) => {
+                const questionDiv = document.createElement('div');
+                questionDiv.className = 'question';
+                questionDiv.innerHTML = `<h3>سؤال ${index + 1}: ${item.question}</h3>`;
+                
+                const optionsDiv = document.createElement('div');
+                optionsDiv.className = 'options';
+                
+                item.options.forEach((option, optionIndex) => {
+                    const optionDiv = document.createElement('div');
+                    optionDiv.className = 'option';
+                    optionDiv.textContent = option;
+                    optionDiv.dataset.questionIndex = index;
+                    optionDiv.dataset.optionIndex = optionIndex;
+                    
+                    // Add click event
+                    optionDiv.addEventListener('click', () => selectAnswer(index, optionIndex));
+                    
+                    optionsDiv.appendChild(optionDiv);
+                });
+                
+                questionDiv.appendChild(optionsDiv);
+                quizContainer.appendChild(questionDiv);
+            });
+            
+            // Reset state
+            userAnswers = Array(quizData.length).fill(null);
+            quizSubmitted = false;
+            document.getElementById('results').style.display = 'none';
+            document.getElementById('feedback').style.display = 'none';
+            document.getElementById('submitQuiz').textContent = 'پاسخ‌های من را بررسی کن';
+            document.getElementById('submitQuiz').disabled = false;
+        }
+        
+        // Select answer
+        function selectAnswer(questionIndex, optionIndex) {
+            if (quizSubmitted) return;
+            
+            // Remove selected class from all options in this question
+            const questionDiv = document.querySelector(`.question:nth-child(${questionIndex + 1})`);
+            const options = questionDiv.querySelectorAll('.option');
+            options.forEach(option => option.classList.remove('selected'));
+            
+            // Add selected class to clicked option
+            const selectedOption = questionDiv.querySelector(`.option[data-option-index="${optionIndex}"]`);
+            selectedOption.classList.add('selected');
+            
+            // Store answer
+            userAnswers[questionIndex] = optionIndex;
+        }
+        
+        // Submit quiz
+        function submitQuiz() {
+            // Check if all questions are answered
+            const unanswered = userAnswers.filter(answer => answer === null).length;
+            if (unanswered > 0) {
+                document.getElementById('feedback').textContent = `لطفاً به تمام سؤال‌ها پاسخ دهید. شما ${unanswered} سؤال را بدون پاسخ گذاشته‌اید.`;
+                document.getElementById('feedback').className = 'feedback incorrect';
+                document.getElementById('feedback').style.display = 'block';
+                return;
+            }
+            
+            quizSubmitted = true;
+            document.getElementById('submitQuiz').disabled = true;
+            document.getElementById('submitQuiz').textContent = 'آزمون تکمیل شد';
+            
+            // Calculate score
+            let score = 0;
+            quizData.forEach((item, index) => {
+                if (userAnswers[index] === item.correct) {
+                    score++;
+                }
+            });
+            
+            // Display results
+            document.getElementById('score').textContent = score;
+            
+            // Display stars based on score
+            const starsContainer = document.getElementById('stars');
+            starsContainer.innerHTML = '';
+            const starCount = Math.max(1, Math.round(score * 5 / quizData.length));
+            
+            for (let i = 0; i < 5; i++) {
+                const star = document.createElement('span');
+                star.textContent = i < starCount ? '★' : '☆';
+                starsContainer.appendChild(star);
+            }
+            
+            // Display result message
+            const resultMessage = document.getElementById('resultMessage');
+            if (score === 5) {
+                resultMessage.textContent = 'عالی! شما چرخه آب را به خوبی یاد گرفته‌اید!';
+                resultMessage.style.color = '#2E7D32';
+            } else if (score >= 3) {
+                resultMessage.textContent = 'خوب است! اما بهتر است درس را دوباره مرور کنید.';
+                resultMessage.style.color = '#FF9800';
+            } else {
+                resultMessage.textContent = 'نیاز به مطالعه بیشتر دارید. لطفاً درس را دوباره بخوانید.';
+                resultMessage.style.color = '#D32F2F';
+            }
+            
+            // Play success sound if score is good
+            if (score >= 3) {
+                playSuccessSound();
+            }
+            
+            // Show results
+            document.getElementById('results').style.display = 'block';
+            
+            // Show feedback for each question
+            let feedbackHTML = '';
+            quizData.forEach((item, index) => {
+                const userAnswer = userAnswers[index];
+                const isCorrect = userAnswer === item.correct;
+                
+                feedbackHTML += `
+                    <div style="margin-bottom: 15px; padding: 10px; border-radius: 8px; background: ${isCorrect ? '#E8F5E9' : '#FFEBEE'}">
+                        <strong>سؤال ${index + 1}:</strong> ${item.question}<br>
+                        <span style="color: ${isCorrect ? '#2E7D32' : '#C62828'}">
+                            پاسخ شما: ${item.options[userAnswer]} ${isCorrect ? '(صحیح)' : '(غلط)'}
+                        </span><br>
+                        ${!isCorrect ? `<span style="color: #1565C0">پاسخ صحیح: ${item.options[item.correct]}</span>` : ''}
+                    </div>
+                `;
+            });
+            
+            document.getElementById('feedback').innerHTML = feedbackHTML;
+            document.getElementById('feedback').style.display = 'block';
+        }
+        
+        // Reset quiz
+        function resetQuiz() {
+            initializeQuiz();
+        }
+        
+        // Add event listeners to quiz buttons
+        document.getElementById('submitQuiz').addEventListener('click', submitQuiz);
+        document.getElementById('resetQuiz').addEventListener('click', resetQuiz);
+        
+        // Initialize the page
+        window.addEventListener('DOMContentLoaded', () => {
+            resetAnimation();
+            initializeQuiz();
+            
+            // Auto-play first step after a short delay
+            setTimeout(() => {
+                showStep1();
+            }, 1000);
+        });
+    </script>
+</body>
+</html>
